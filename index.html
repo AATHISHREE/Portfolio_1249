@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R S Aathishree | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6f1; --ink:#14231c; --muted:#56655d; --card:#ffffff; --line:#cdd8d0;
+  --accent:#1f6f54; --accent2:#e0a526; --accent-ink:#ffffff;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1a15; --ink:#e8f0ea; --muted:#9bb0a4; --card:#16251e; --line:#27392f;
+  --accent:#4fc79b; --accent2:#f0c24b; --accent-ink:#0f1a15;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+section{padding:72px 0}
+h2{font-size:2rem;margin-bottom:28px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+nav .logo{font-family:'Fraunces',serif;font-weight:700;text-decoration:none}
+nav ul{display:flex;gap:18px;list-style:none;overflow-x:auto}
+nav ul a{text-decoration:none;color:var(--muted);font-size:.95rem;padding:4px 2px;border-bottom:2px solid transparent}
+nav ul a.on,nav ul a:hover{color:var(--ink);border-color:var(--accent)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+
+/* hero */
+.hero{padding:88px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:14px}
+.role{font-size:1.2rem;color:var(--accent);font-weight:500;min-height:1.8em}
+.role::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--muted);max-width:46ch;margin:14px 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:700;border:2px solid var(--accent);transition:transform .15s}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+.avatar{aspect-ratio:1;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:'Fraunces',serif;font-size:clamp(3.5rem,10vw,6rem);font-weight:700;max-width:280px;width:100%;justify-self:center;border:6px solid var(--accent2)}
+.id{margin-top:18px;display:inline-block;font-size:.9rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:36px}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;list-style:none}
+.facts li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts li:last-child{border:0}
+.facts span:first-child{color:var(--muted)}
+
+/* skills */
+.bars{display:grid;gap:18px}
+.bar-top{display:flex;justify-content:space-between;font-weight:500;margin-bottom:6px}
+.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);border-radius:6px;transition:width 1.1s ease}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 14px;font-size:.9rem}
+
+/* projects */
+.filters{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 16px;cursor:pointer;font:inherit;font-size:.9rem}
+.filters button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.proj[hidden]{display:none}
+.proj h3{font-size:1.2rem;margin-bottom:8px}
+.proj p{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+.tags{font-size:.82rem;color:var(--accent);font-weight:500}
+
+/* timeline */
+.tl{border-left:3px solid var(--accent);padding-left:22px;display:grid;gap:26px}
+.tl h3{font-size:1.1rem}
+.tl small{color:var(--muted)}
+
+/* contact */
+form{display:grid;gap:14px;max-width:520px}
+label{font-weight:500;font-size:.95rem}
+input,textarea{width:100%;margin-top:5px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+textarea{min-height:120px;resize:vertical}
+#msg{min-height:1.4em;font-size:.95rem}
+.err{color:#c0392b}.ok{color:var(--accent)}
+.social{display:flex;gap:16px;margin-top:26px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+@media(max-width:720px){
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .avatar{max-width:180px;order:-1}
+  nav .logo{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.role::after{animation:none}.fill{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#home">RSA</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="theme" aria-label="Toggle dark mode">Dark</button>
+  </div>
+document.getElementById("filters").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".proj").forEach(p=>{
+    p.hidden=!(b.dataset.f==="all"||p.dataset.c===b.dataset.f);
+  });
+});
+
+// Theme toggle
+const root=document.documentElement,tb=document.getElementById("theme");
+function setTheme(t){root.dataset.theme=t;tb.textContent=t==="dark"?"Light":"Dark"}
+setTheme(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+tb.onclick=()=>setTheme(root.dataset.theme==="dark"?"light":"dark");
+
+// Active nav link
+const links=[...document.querySelectorAll("nav ul a")];
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id));
+}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section").forEach(s=>so.observe(s));
+
+// Contact form validation (opens the visitor's email app)
+document.getElementById("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=document.getElementById("n").value.trim(),
+        m=document.getElementById("e").value.trim(),
+        t=document.getElementById("m").value.trim(),
+        out=document.getElementById("msg");
+  if(!n||!t){out.className="err";out.textContent="Enter your name and a message.";return}
+  if(!/^\S+@\S+\.\S+$/.test(m)){out.className="err";out.textContent="Enter a valid email address.";return}
+  out.className="ok";out.textContent="Opening your email app…";
+  location.href="mailto:your.email@example.com?subject="+encodeURIComponent("Portfolio message from "+n)+"&body="+encodeURIComponent(t+"\n\n"+m);
+});
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
